@@ -1,0 +1,7 @@
+pollutant_code,pollutant_name,unit,max_valid,who_24h_guideline
+pm2_5,Fine particulate matter (PM2.5),ug/m3,3000,15
+pm10,Particulate matter (PM10),ug/m3,5000,45
+carbon_monoxide,Carbon monoxide,ug/m3,100000,4000
+nitrogen_dioxide,Nitrogen dioxide,ug/m3,2000,25
+sulphur_dioxide,Sulphur dioxide,ug/m3,3000,40
+ozone,Ozone,ug/m3,1500,

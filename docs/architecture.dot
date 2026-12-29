@@ -1,0 +1,9 @@
+digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#EEF2FF", fontname=Arial, fontsize=11]; edge [fontname=Arial, fontsize=9];
+ api [label="Open-Meteo API\n(modelled CAMS data)"]; fx [label="Offline fixture\n(synthetic)", style="rounded,dashed"];
+ py [label="Python EL\nretries, contract,\nquality checks"]; raw [label="PostgreSQL raw\nJSON audit + hourly upsert"];
+ stg [label="dbt staging\nunpivot, validity"]; mart [label="dbt analytics\nfacts, dimensions, daily"];
+ ops [label="ops\nruns, checkpoints, DQ"]; sql [label="SQL analysis"]; rep [label="HTML status report"]; ml [label="ML features\n(model: future)"];
+ sch [label="Task Scheduler / loop\n(Airflow optional)"];
+ api->py; fx->py; sch->py; py->raw; py->ops; raw->stg->mart; mart->sql; mart->ml; ops->rep; raw->rep;
+ dash [label="Streamlit dashboard\n(read-only queries, CSV export)"]; mart->dash; ops->dash;
+ lock [label="Advisory lock: ingest + dbt + report", shape=note, fillcolor="#FEF3C7"]; lock->py [style=dashed]; }

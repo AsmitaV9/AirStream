@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.log
+logs/*
+reports/status.html
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+reports/ml_features.csv

@@ -1,0 +1,15 @@
+name: airstream
+version: "1.0.0"
+profile: airstream
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+macro-paths: [macros]
+models:
+  airstream:
+    staging: {+schema: staging, +materialized: view}
+    marts: {+schema: analytics, +materialized: table}
+seeds:
+  airstream: {+schema: analytics}
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: cities
+      - name: air_quality_hourly
+        description: One row per source, city and UTC hour, as received.

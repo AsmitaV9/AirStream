@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: stg_readings
+    description: Unpivoted readings with a validity flag.
+    columns:
+      - {name: pollutant_code, data_tests: [not_null]}
+      - {name: observed_at, data_tests: [not_null]}
+  - name: dim_city
+    description: One row per city.
+    columns:
+      - {name: city_id, data_tests: [unique, not_null]}
+      - {name: city_name, data_tests: [unique, not_null]}
+  - name: dim_date
+    description: One row per India local date.
+    columns:
+      - {name: date_day, data_tests: [unique, not_null]}
+  - name: fact_air_quality_hourly
+    description: Grain is source, city, UTC hour and pollutant.
+    columns:
+      - name: city_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_city'), field: city_id}}
+      - name: pollutant_code
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_pollutant'), field: pollutant_code}}
+      - name: date_day
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_day}}
+      - name: source
+        data_tests:
+          - accepted_values: {arguments: {values: [open-meteo, fixture]}}
+  - name: agg_city_daily
+    description: Daily statistics from valid readings only.
+  - name: ml_pm25_features
+    description: Lagged daily PM2.5 features and next-day target.
+seeds:
+  - name: dim_pollutant
+    description: Pollutant reference. Guidelines are WHO 2021 24-hour levels; ceilings are sanity limits.
+    columns:
+      - {name: pollutant_code, data_tests: [unique, not_null]}
